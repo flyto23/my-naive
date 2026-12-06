@@ -25,15 +25,6 @@ pause() {
     echo
 }
 
-# 说明
-echo
-echo -e "${yellow}此脚本仅兼容于Debian 10+系统. 如果你的系统不符合,请Ctrl+C退出脚本${none}"
-echo -e "可以参考 ${cyan}https://github.com/crazypeace/naive${none} 了解脚本整体思路与关键步骤."
-echo -e "有问题加群 ${cyan}https://t.me/+q5WPfGjtwukyZjhl${none}"
-echo "安装用法: bash my-naive.sh <domain> [netstack] [port] [username] [password] [v4_domain] [v6_domain]"
-echo "卸载用法: bash my-naive.sh uninstall"
-echo "----------------------------------------------------------------"
-
 # 一键卸载函数
 uninstall_naive() {
     echo
@@ -87,6 +78,15 @@ case "${1:-}" in
         uninstall_naive
         ;;
 esac
+
+# 说明
+echo
+echo -e "${yellow}此脚本仅兼容于Debian 10+系统. 如果你的系统不符合,请Ctrl+C退出脚本${none}"
+echo -e "可以参考 ${cyan}https://github.com/crazypeace/naive${none} 了解脚本整体思路与关键步骤."
+echo -e "有问题加群 ${cyan}https://t.me/+q5WPfGjtwukyZjhl${none}"
+echo "安装用法: bash my-naive.sh <domain> [netstack] [port] [username] [password] [v4_domain] [v6_domain]"
+echo "卸载用法: bash my-naive.sh uninstall"
+echo "----------------------------------------------------------------"
 
 # 确保有基础工具
 export DEBIAN_FRONTEND=noninteractive
@@ -364,7 +364,7 @@ echo "----------------------------------------------------------------"
 systemctl restart caddy || service caddy restart
 
 # ==============================================================================
-# 生成 V4 / V6 节点信息、naive:// 与 Throne 分享链接及客户端配置文件
+# 生成 V4 / V6 节点信息、v2rayN 与 Throne 分享链接及客户端配置文件
 # ==============================================================================
 OUT_DIR="/etc/naive-client"
 mkdir -p "$OUT_DIR"
@@ -591,7 +591,7 @@ fi
         echo "[IPv4 节点]"
         echo "  本机 IPv4    : ${IPv4}"
         echo "  节点域名     : ${v4_domain}"
-        echo "  naive:// 链接: ${v4_naive_url}"
+        echo "  v2rayN链接   : ${v4_naive_url}"
         echo "  Throne 链接  : ${v4_throne_url}"
         echo ""
     fi
@@ -602,7 +602,7 @@ fi
         echo "[IPv6 节点]"
         echo "  本机 IPv6    : ${IPv6}"
         echo "  节点域名     : ${v6_domain}"
-        echo "  naive:// 链接: ${v6_naive_url}"
+        echo "  v2rayN链接   : ${v6_naive_url}"
         echo "  Throne 链接  : ${v6_throne_url}"
         echo ""
     fi
@@ -619,12 +619,12 @@ fi
 # 单独打印二维码（终端展示）
 if [[ -n "$IPv4" ]]; then
     v4_naive_url=$(make_naive_url "$v4_domain" "$naive_port" "$v4_domain" "Naive-V4-${v4_domain}")
-    echo -e "${yellow}IPv4 二维码 (naive://):${none}"
+    echo -e "${yellow}IPv4 二维码 (v2rayN):${none}"
     qrencode -t ANSIUTF8 "$v4_naive_url" 2>/dev/null || true
 fi
 if [[ -n "$IPv6" ]]; then
     v6_naive_url=$(make_naive_url "$v6_domain" "$naive_port" "$v6_domain" "Naive-V6-${v6_domain}")
-    echo -e "${yellow}IPv6 二维码 (naive://):${none}"
+    echo -e "${yellow}IPv6 二维码 (v2rayN):${none}"
     qrencode -t ANSIUTF8 "$v6_naive_url" 2>/dev/null || true
 fi
 

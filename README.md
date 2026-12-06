@@ -85,8 +85,7 @@ service caddy start
   
 # Uninstall
 ```
-rm /etc/apt/sources.list.d/caddy-stable.list
-apt remove -y caddy
+bash my-naive.sh uninstall
 ```
 
 # 如果希望和Caddy V2前置的VLESS/Vmess V2Ray共存

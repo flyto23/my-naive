@@ -9,7 +9,7 @@ apt update
 apt install -y curl
 ```
 ```
-bash <(curl -L https://github.com/flyto23/my-naive/raw/main/install.sh)
+bash <(curl -L https://github.com/flyto23/my-naive/raw/main/my-naive.sh)
 ```
 
 脚本中很大部分都是在校验用户的输入。其实照着下面的步骤自己配置就行了。
